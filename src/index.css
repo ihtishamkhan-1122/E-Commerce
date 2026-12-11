@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    background-color: #080808;
+    color: #F5F0E7;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.gold-gradient-text {
+  background: linear-gradient(110deg, #B99550 0%, #F5F0E7 38%, #D6B56D 56%, #B99550 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 5.5s linear infinite;
+}
+@keyframes goldShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+.glass-luxury {
+  background: rgba(20, 20, 22, 0.62);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(214, 181, 109, 0.2);
+}
+
+@keyframes orbDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(22px, -28px, 0) scale(1.1); }
+}
+.orb-drift { animation: orbDrift 7.5s ease-in-out infinite; will-change: transform; }
+
+@keyframes floatPrismA {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 0.45; }
+  50% { transform: translate3d(24px, -36px, 0) rotate(180deg) scale(1.15); opacity: 0.85; }
+}
+@keyframes floatPrismB {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(45deg) scale(0.95); opacity: 0.35; }
+  50% { transform: translate3d(-28px, -42px, 0) rotate(-135deg) scale(1.12); opacity: 0.78; }
+}
+@keyframes floatRing {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 0.24; }
+  50% { transform: translate3d(0, -26px, 0) rotate(90deg) scale(1.08); opacity: 0.52; }
+}
+@keyframes bottleLevitate {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+.float-prism-a { animation: floatPrismA 9s ease-in-out infinite; will-change: transform, opacity; }
+.float-prism-b { animation: floatPrismB 11.5s ease-in-out infinite; will-change: transform, opacity; }
+.float-ring { animation: floatRing 10s ease-in-out infinite; will-change: transform, opacity; }
+.bottle-levitate { animation: bottleLevitate 5.4s ease-in-out infinite; will-change: transform; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .gold-gradient-text,
+  .orb-drift,
+  .float-prism-a,
+  .float-prism-b,
+  .float-ring,
+  .bottle-levitate {
+    animation: none !important;
+    transition: none !important;
+  }
+}
